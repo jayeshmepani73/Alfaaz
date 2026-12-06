@@ -69,7 +69,7 @@ body {
     background: var(--bg-deep);
     color: var(--text-primary);
     font-family: var(--font-display);
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.7;
     overflow-x: clip;
     min-height: 100dvh;
@@ -822,6 +822,8 @@ section {
     background: var(--bg-elevated);
     border-top: 1px solid var(--border-subtle);
     border-bottom: 1px solid var(--border-subtle);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
 }
 
 .featured-poem {
@@ -888,6 +890,8 @@ section {
 
 .about-section {
     background: linear-gradient(180deg, var(--bg-deep), var(--bg-elevated));
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
 }
 
 .about-content {
@@ -902,6 +906,10 @@ section {
     font-style: italic;
     line-height: 2;
     color: var(--text-secondary);
+
+    & + .about-text {
+        margin-top: 1.5rem;
+    }
 }
 
 footer {
@@ -1314,6 +1322,7 @@ footer {
     transition: all 0.5s ease-in-out;
     overflow: hidden;
 
+    &[hidden],
     &.hidden {
         display: none;
         opacity: 0;
@@ -1367,6 +1376,8 @@ footer {
     display: flex;
     align-items: center;
     gap: 0.8rem;
+    min-height: 28px;
+    padding-block: 0.2rem;
     font-family: var(--font-ui);
     font-size: 0.9rem;
     color: var(--text-secondary);
@@ -1621,8 +1632,14 @@ footer {
     width: 100%;
     padding: 0.75rem 1rem;
     border-radius: 999px;
+    border-color: rgba(196, 168, 124, 0.55);
     background: var(--bg-card);
     cursor: text;
+
+    &::placeholder {
+        color: #a39a92;
+        opacity: 1;
+    }
 }
 
 .skip-link {
@@ -1847,6 +1864,7 @@ footer {
 .text-btn,
 .view-toggle button,
 .card-action {
+    min-height: 28px;
     padding: 0.45rem 0.9rem;
     font-size: 0.75rem;
     letter-spacing: 0.06em;
@@ -1887,7 +1905,8 @@ footer {
         background: rgba(196, 168, 124, 0.1);
         border: 1px solid rgba(196, 168, 124, 0.35);
         border-radius: 999px;
-        padding: 0.3rem 0.7rem;
+        min-height: 28px;
+        padding: 0.35rem 0.75rem;
         cursor: pointer;
     }
 }
@@ -2123,14 +2142,36 @@ footer {
     }
 }
 
+@media (forced-colors: active) {
+    .filter-chevron,
+    .discovery-sort select::picker-icon {
+        background-color: ButtonText;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
+    body::after,
+    .hero::before,
+    .scroll-indicator {
+        animation: none;
+    }
+
     .dust-canvas,
     .scroll-indicator::after {
         display: none;
+    }
+
+    .fade-in {
+        opacity: 1;
+        transform: none;
+
+        &.visible {
+            animation: none;
+        }
     }
 
     .filter-toggle-btn .filter-chevron {
@@ -2140,7 +2181,9 @@ footer {
     .hero-quote,
     .toast,
     .poem-card,
-    .poem-card::after {
+    .poem-card::after,
+    nav,
+    .mobile-menu-backdrop {
         transition: none;
         animation: none;
     }

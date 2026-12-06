@@ -630,7 +630,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     let writings = [];
     try {
-        const response = await fetch("assets/data/writings.json");
+        const response = await fetch("assets/data/writings.json?v=20261206-9");
         if (!response.ok) throw new Error("Failed to load writings");
         writings = await response.json();
     } catch (error) {
@@ -746,7 +746,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         article.dataset.id = String(item.id);
         article.dataset.lang = lang.dataLang;
         article.dataset.type = item.type.toLowerCase().split(" ")[0];
-        article.tabIndex = 0;
         article.setAttribute("aria-labelledby", `title-${item.id}`);
 
         const tags = Array.isArray(item.tags) ? item.tags.slice(0, 4) : [];
@@ -790,6 +789,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 ${deviceButtons ? `<div class="footer-secondary">${deviceButtons}</div>` : ""}
             </footer>
             <div class="card-actions">
+                <button type="button" class="card-action" data-action="read" aria-label="Read piece #${item.id}">Read</button>
                 <button type="button" class="card-action" data-action="copy">Copy Verse</button>
                 <button type="button" class="card-action${saved ? " is-saved" : ""}" data-action="save" data-save-id="${item.id}" aria-pressed="${saved}">
                     <span class="heart-mark" aria-hidden="true">♥</span>
@@ -933,17 +933,10 @@ document.addEventListener("DOMContentLoaded", async () => {
             document.getElementById("toggleFilters")?.addEventListener("click", (e) => {
                 const body = document.getElementById("filterBody");
                 const btn = e.currentTarget;
-                const isHidden = body.classList.contains("hidden");
+                const isHidden = body.hidden;
 
-                if (isHidden) {
-                    body.classList.remove("hidden");
-                    body.setAttribute("aria-hidden", "false");
-                    btn.setAttribute("aria-expanded", "true");
-                } else {
-                    body.classList.add("hidden");
-                    body.setAttribute("aria-hidden", "true");
-                    btn.setAttribute("aria-expanded", "false");
-                }
+                body.hidden = !isHidden;
+                btn.setAttribute("aria-expanded", String(isHidden));
             });
 
             document.getElementById("resetFilters")?.addEventListener("click", () => {
@@ -1296,7 +1289,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!item) return;
         const action = event.target.closest("[data-action]");
         if (action) {
-            if (action.dataset.action === "copy") copyVerse(item.content);
+            if (action.dataset.action === "read") openReading(item.id);
+            else if (action.dataset.action === "copy") copyVerse(item.content);
             else if (action.dataset.action === "save") toggleFavorite(item.id);
             else if (action.dataset.action === "tag")
                 filterSystem.toggleFacet("tags", action.dataset.value);
@@ -1305,14 +1299,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
         openReading(item.id);
-    });
-    poemsGrid?.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter" && event.key !== " ") return;
-        if (event.target.closest("button")) return;
-        const card = event.target.closest(".poem-card");
-        if (!card || event.target !== card) return;
-        event.preventDefault();
-        openReading(Number(card.dataset.id));
     });
 
     function readingIndex() {
@@ -1361,6 +1347,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     document.getElementById("readingClose")?.addEventListener("click", () => {
         document.getElementById("readingModal")?.close();
+    });
+    document.getElementById("readingModal")?.addEventListener("click", (event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
     });
     document.getElementById("modalCopy")?.addEventListener("click", () => {
         const item = writings.find((entry) => entry.id === readingId);
@@ -1556,7 +1545,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         mobileNavHeader.className = "mobile-nav-header";
         mobileNavHeader.innerHTML = `
             <span class="mobile-nav-brand">Alfaaz.</span>
-            <button class="mobile-nav-close" aria-label="Close menu"><span>‹</span></button>
+            <button type="button" class="mobile-nav-close" aria-label="Close menu"><span>‹</span></button>
         `;
         nav.insertBefore(mobileNavHeader, nav.firstChild);
     }
