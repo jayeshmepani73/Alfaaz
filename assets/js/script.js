@@ -1,74 +1,119 @@
 document.addEventListener("DOMContentLoaded", async () => {
-    /* ====================================================
-       JAY SIGNATURE INTRO — variable-width calligraphy
-       Initialize before awaiting the writings data.
-       ==================================================== */
     try {
         const CALLIGRAPHY_STROKES = [
-          {
-            // Stroke 1: "J" left entry hook sweeping up-right into right side of closed upper loop
-            d: "M 297 308 C 284 301, 285 282, 303 261 C 325 236, 360 208, 386 184 C 416 156, 438 130, 426 122",
-            widths: [[0.0, 1.6], [0.16, 3.2], [0.42, 2.7], [0.75, 2.0], [1.0, 1.7]],
-            speedMult: 0.95,
-            pauseAfter: 0
-          },
-          {
-            // Stroke 2: "J" upper loop left-down -> lush shaded italic spine -> bottom teardrop loop
-            d: "M 426 122 C 416 116, 402 146, 386 184 C 372 217, 362 258, 351 293 C 334 348, 304 416, 260 468 C 224 510, 184 527, 155 523",
-            widths: [[0.0, 1.7], [0.14, 3.8], [0.34, 6.2], [0.54, 6.5], [0.74, 4.8], [0.88, 2.7], [1.0, 2.0]],
-            speedMult: 1.05,
-            pauseAfter: 0
-          },
-          {
-            // Stroke 3: "J" lower loop turn sweeping diagonally up-right straight into crown of "a"
-            d: "M 155 523 C 134 520, 124 508, 134 484 C 156 432, 240 364, 351 293 C 406 258, 452 232, 482 224",
-            widths: [[0.0, 2.0], [0.12, 1.9], [0.50, 1.8], [0.88, 1.7], [1.0, 1.5]],
-            speedMult: 1.2,
-            pauseAfter: 45
-          },
-          {
-            // Stroke 4: "a" oval (counter-clockwise bold shaded left belly + hairline closing up-right)
-            d: "M 482 224 C 464 226, 442 246, 424 274 C 412 293, 416 310, 432 308 C 452 305, 476 266, 500 222",
-            widths: [[0.0, 1.5], [0.12, 2.8], [0.28, 6.2], [0.42, 6.4], [0.52, 3.6], [0.60, 2.0], [1.0, 1.8]],
-            speedMult: 0.82,
-            pauseAfter: 45
-          },
-          {
-            // Stroke 5: "a" shaded italic right stem + hairline connector rising to "y"
-            d: "M 500 222 C 492 242, 484 264, 482 278 C 480 291, 492 292, 506 276 C 522 258, 538 230, 553 209",
-            widths: [[0.0, 3.4], [0.12, 5.8], [0.28, 6.0], [0.40, 3.8], [0.48, 2.1], [0.62, 1.8], [1.0, 2.2]],
-            speedMult: 0.85,
-            pauseAfter: 45
-          },
-          {
-            // Stroke 6: "y" bold shaded left leg + cup curving up-right to tall peak
-            d: "M 553 209 C 545 228, 536 250, 537 262 C 538 273, 552 275, 568 260 C 586 243, 606 208, 622 182",
-            widths: [[0.0, 4.2], [0.14, 6.2], [0.28, 5.6], [0.40, 2.8], [0.50, 2.1], [0.75, 1.9], [1.0, 2.4]],
-            speedMult: 0.85,
-            pauseAfter: 55
-          },
-          {
-            // Stroke 7: "y" long shaded italic descender curving into bottom teardrop loop
-            d: "M 622 182 C 608 202, 595 244, 586 282 C 574 332, 560 384, 526 420 C 502 445, 482 453, 466 449",
-            widths: [[0.0, 4.4], [0.16, 6.4], [0.36, 6.8], [0.60, 5.8], [0.80, 3.6], [0.92, 2.3], [1.0, 2.0]],
-            speedMult: 1.0,
-            pauseAfter: 0
-          },
-          {
-            // Stroke 8: "y" bottom loop exit crossing stem -> soaring flourish -> feather-thin high curl
-            d: "M 466 449 C 448 444, 441 428, 450 404 C 464 366, 524 322, 586 282 C 662 233, 764 166, 822 112 C 850 86, 853 59, 822 51 C 796 45, 766 53, 740 63",
-            widths: [[0.0, 2.0], [0.10, 1.85], [0.55, 1.75], [0.78, 1.55], [0.88, 1.15], [0.95, 0.7], [1.0, 0.35]],
-            speedMult: 1.25,
-            pauseAfter: 0
-          }
+            {
+                d: "M 297 308 C 284 301, 285 282, 303 261 C 325 236, 360 208, 386 184 C 416 156, 438 130, 426 122",
+                widths: [
+                    [0.0, 1.6],
+                    [0.16, 3.2],
+                    [0.42, 2.7],
+                    [0.75, 2.0],
+                    [1.0, 1.7]
+                ],
+                speedMult: 0.95,
+                pauseAfter: 0
+            },
+            {
+                d: "M 426 122 C 416 116, 402 146, 386 184 C 372 217, 362 258, 351 293 C 334 348, 304 416, 260 468 C 224 510, 184 527, 155 523",
+                widths: [
+                    [0.0, 1.7],
+                    [0.14, 3.8],
+                    [0.34, 6.2],
+                    [0.54, 6.5],
+                    [0.74, 4.8],
+                    [0.88, 2.7],
+                    [1.0, 2.0]
+                ],
+                speedMult: 1.05,
+                pauseAfter: 0
+            },
+            {
+                d: "M 155 523 C 134 520, 124 508, 134 484 C 156 432, 240 364, 351 293 C 406 258, 452 232, 482 224",
+                widths: [
+                    [0.0, 2.0],
+                    [0.12, 1.9],
+                    [0.5, 1.8],
+                    [0.88, 1.7],
+                    [1.0, 1.5]
+                ],
+                speedMult: 1.2,
+                pauseAfter: 45
+            },
+            {
+                d: "M 482 224 C 464 226, 442 246, 424 274 C 412 293, 416 310, 432 308 C 452 305, 476 266, 500 222",
+                widths: [
+                    [0.0, 1.5],
+                    [0.12, 2.8],
+                    [0.28, 6.2],
+                    [0.42, 6.4],
+                    [0.52, 3.6],
+                    [0.6, 2.0],
+                    [1.0, 1.8]
+                ],
+                speedMult: 0.82,
+                pauseAfter: 45
+            },
+            {
+                d: "M 500 222 C 492 242, 484 264, 482 278 C 480 291, 492 292, 506 276 C 522 258, 538 230, 553 209",
+                widths: [
+                    [0.0, 3.4],
+                    [0.12, 5.8],
+                    [0.28, 6.0],
+                    [0.4, 3.8],
+                    [0.48, 2.1],
+                    [0.62, 1.8],
+                    [1.0, 2.2]
+                ],
+                speedMult: 0.85,
+                pauseAfter: 45
+            },
+            {
+                d: "M 553 209 C 545 228, 536 250, 537 262 C 538 273, 552 275, 568 260 C 586 243, 606 208, 622 182",
+                widths: [
+                    [0.0, 4.2],
+                    [0.14, 6.2],
+                    [0.28, 5.6],
+                    [0.4, 2.8],
+                    [0.5, 2.1],
+                    [0.75, 1.9],
+                    [1.0, 2.4]
+                ],
+                speedMult: 0.85,
+                pauseAfter: 55
+            },
+            {
+                d: "M 622 182 C 608 202, 595 244, 586 282 C 574 332, 560 384, 526 420 C 502 445, 482 453, 466 449",
+                widths: [
+                    [0.0, 4.4],
+                    [0.16, 6.4],
+                    [0.36, 6.8],
+                    [0.6, 5.8],
+                    [0.8, 3.6],
+                    [0.92, 2.3],
+                    [1.0, 2.0]
+                ],
+                speedMult: 1.0,
+                pauseAfter: 0
+            },
+            {
+                d: "M 466 449 C 448 444, 441 428, 450 404 C 464 366, 524 322, 586 282 C 662 233, 764 166, 822 112 C 850 86, 853 59, 822 51 C 796 45, 766 53, 740 63",
+                widths: [
+                    [0.0, 2.0],
+                    [0.1, 1.85],
+                    [0.55, 1.75],
+                    [0.78, 1.55],
+                    [0.88, 1.15],
+                    [0.95, 0.7],
+                    [1.0, 0.35]
+                ],
+                speedMult: 1.25,
+                pauseAfter: 0
+            }
         ];
 
-        const BASE_WRITE_SPEED = 540;     // Natural ~5s total signature draw time
+        const BASE_WRITE_SPEED = 540;
         const HOLD_AFTER_FINISH_MS = 1200;
 
-        // =========================================================================
-        // 2. VARIABLE-WIDTH SVG CALLIGRAPHY ENGINE
-        // =========================================================================
         const SVG_NS = "http://www.w3.org/2000/svg";
         const overlay = document.getElementById("intro-overlay");
         const enterBtn = document.getElementById("enter-btn");
@@ -82,7 +127,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         overlay.hidden = false;
         canvas.hidden = false;
-        // Never insert an unstyled intro into the document flow.
+        document.documentElement.classList.add("intro-locked");
+        document.body.classList.add("intro-locked");
+
         if (window.getComputedStyle(overlay).position !== "fixed") {
             throw new Error("Signature intro styles are unavailable");
         }
@@ -91,167 +138,177 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!ctx) throw new Error("Signature canvas is unavailable");
 
         function sampleWidth(keyframes, t) {
-          if (t <= keyframes[0][0]) return keyframes[0][1];
-          for (let i = 0; i < keyframes.length - 1; i++) {
-            const [t0, w0] = keyframes[i];
-            const [t1, w1] = keyframes[i + 1];
-            if (t <= t1) {
-              const u = (t - t0) / (t1 - t0);
-              const s = (1 - Math.cos(u * Math.PI)) * 0.5;
-              return w0 + (w1 - w0) * s;
+            if (t <= keyframes[0][0]) return keyframes[0][1];
+            for (let i = 0; i < keyframes.length - 1; i++) {
+                const [t0, w0] = keyframes[i];
+                const [t1, w1] = keyframes[i + 1];
+                if (t <= t1) {
+                    const u = (t - t0) / (t1 - t0);
+                    const s = (1 - Math.cos(u * Math.PI)) * 0.5;
+                    return w0 + (w1 - w0) * s;
+                }
             }
-          }
-          return keyframes[keyframes.length - 1][1];
+            return keyframes[keyframes.length - 1][1];
         }
 
         function prepareStrokes() {
-          const prepared = [];
-          let cursorTime = 0;
+            const prepared = [];
+            let cursorTime = 0;
 
-          CALLIGRAPHY_STROKES.forEach((def) => {
-            const tempPath = document.createElementNS(SVG_NS, "path");
-            tempPath.setAttribute("d", def.d);
-            tempPath.setAttribute("visibility", "hidden");
-            svg.appendChild(tempPath);
-            const len = tempPath.getTotalLength();
-            if (!Number.isFinite(len) || len <= 0) throw new Error("Invalid signature path length");
-            const steps = Math.max(48, Math.ceil(len / 2.2));
+            CALLIGRAPHY_STROKES.forEach((def) => {
+                const tempPath = document.createElementNS(SVG_NS, "path");
+                tempPath.setAttribute("d", def.d);
+                tempPath.setAttribute("visibility", "hidden");
+                svg.appendChild(tempPath);
+                const len = tempPath.getTotalLength();
+                if (!Number.isFinite(len) || len <= 0)
+                    throw new Error("Invalid signature path length");
+                const steps = Math.max(48, Math.ceil(len / 2.2));
 
-            const pts = [];
-            for (let i = 0; i <= steps; i++) {
-              const t = i / steps;
-              const p = tempPath.getPointAtLength(t * len);
-              pts.push({ x: p.x, y: p.y, t, r: sampleWidth(def.widths, t) });
-            }
+                const pts = [];
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    const p = tempPath.getPointAtLength(t * len);
+                    pts.push({ x: p.x, y: p.y, t, r: sampleWidth(def.widths, t) });
+                }
 
-            tempPath.remove();
+                tempPath.remove();
 
-            for (let i = 0; i <= steps; i++) {
-              const prev = pts[Math.max(0, i - 1)];
-              const next = pts[Math.min(steps, i + 1)];
-              const dx = next.x - prev.x;
-              const dy = next.y - prev.y;
-              const mag = Math.hypot(dx, dy) || 1;
-              pts[i].tx = dx / mag;
-              pts[i].ty = dy / mag;
-              pts[i].nx = -pts[i].ty;
-              pts[i].ny = pts[i].tx;
-            }
+                for (let i = 0; i <= steps; i++) {
+                    const prev = pts[Math.max(0, i - 1)];
+                    const next = pts[Math.min(steps, i + 1)];
+                    const dx = next.x - prev.x;
+                    const dy = next.y - prev.y;
+                    const mag = Math.hypot(dx, dy) || 1;
+                    pts[i].tx = dx / mag;
+                    pts[i].ty = dy / mag;
+                    pts[i].nx = -pts[i].ty;
+                    pts[i].ny = pts[i].tx;
+                }
 
-            const glowEl = document.createElementNS(SVG_NS, "path");
-            glowEl.setAttribute("class", "callig-glow");
-            glowLayer.appendChild(glowEl);
+                const glowEl = document.createElementNS(SVG_NS, "path");
+                glowEl.setAttribute("class", "callig-glow");
+                glowLayer.appendChild(glowEl);
 
-            const bodyEl = document.createElementNS(SVG_NS, "path");
-            bodyEl.setAttribute("class", "callig-body");
-            bodyLayer.appendChild(bodyEl);
+                const bodyEl = document.createElementNS(SVG_NS, "path");
+                bodyEl.setAttribute("class", "callig-body");
+                bodyLayer.appendChild(bodyEl);
 
-            const speed = BASE_WRITE_SPEED * (def.speedMult || 1);
-            const duration = (len / speed) * 1000;
+                const speed = BASE_WRITE_SPEED * (def.speedMult || 1);
+                const duration = (len / speed) * 1000;
 
-            const strokeObj = {
-              pts,
-              startTime: cursorTime,
-              duration,
-              endTime: cursorTime + duration,
-              glowEl,
-              bodyEl,
-              completed: false
-            };
+                const strokeObj = {
+                    pts,
+                    startTime: cursorTime,
+                    duration,
+                    endTime: cursorTime + duration,
+                    glowEl,
+                    bodyEl,
+                    completed: false
+                };
 
-            cursorTime = strokeObj.endTime + (def.pauseAfter || 0);
-            prepared.push(strokeObj);
-          });
+                cursorTime = strokeObj.endTime + (def.pauseAfter || 0);
+                prepared.push(strokeObj);
+            });
 
-          return { prepared, totalDuration: cursorTime };
+            return { prepared, totalDuration: cursorTime };
         }
 
         const { prepared: strokes, totalDuration } = prepareStrokes();
 
         function buildRibbonPath(pts, progress) {
-          if (progress <= 0.001) return null;
+            if (progress <= 0.001) return null;
 
-          const exactIdx = progress * (pts.length - 1);
-          const maxIdx = Math.floor(exactIdx);
-          const frac = exactIdx - maxIdx;
+            const exactIdx = progress * (pts.length - 1);
+            const maxIdx = Math.floor(exactIdx);
+            const frac = exactIdx - maxIdx;
 
-          let tip;
-          if (maxIdx >= pts.length - 1) {
-            tip = pts[pts.length - 1];
-          } else {
-            const a = pts[maxIdx];
-            const b = pts[maxIdx + 1];
-            const tx = a.tx + (b.tx - a.tx) * frac;
-            const ty = a.ty + (b.ty - a.ty) * frac;
-            const mag = Math.hypot(tx, ty) || 1;
-            tip = {
-              x: a.x + (b.x - a.x) * frac,
-              y: a.y + (b.y - a.y) * frac,
-              r: a.r + (b.r - a.r) * frac,
-              tx: tx / mag,
-              ty: ty / mag,
-              nx: -(ty / mag),
-              ny: tx / mag
-            };
-          }
+            let tip;
+            if (maxIdx >= pts.length - 1) {
+                tip = pts[pts.length - 1];
+            } else {
+                const a = pts[maxIdx];
+                const b = pts[maxIdx + 1];
+                const tx = a.tx + (b.tx - a.tx) * frac;
+                const ty = a.ty + (b.ty - a.ty) * frac;
+                const mag = Math.hypot(tx, ty) || 1;
+                tip = {
+                    x: a.x + (b.x - a.x) * frac,
+                    y: a.y + (b.y - a.y) * frac,
+                    r: a.r + (b.r - a.r) * frac,
+                    tx: tx / mag,
+                    ty: ty / mag,
+                    nx: -(ty / mag),
+                    ny: tx / mag
+                };
+            }
 
-          const leftPts = [];
-          const rightPts = [];
-          for (let i = 0; i <= maxIdx; i++) {
-            const p = pts[i];
-            leftPts.push([p.x + p.nx * p.r, p.y + p.ny * p.r]);
-            rightPts.push([p.x - p.nx * p.r, p.y - p.ny * p.r]);
-          }
+            const leftPts = [];
+            const rightPts = [];
+            for (let i = 0; i <= maxIdx; i++) {
+                const p = pts[i];
+                leftPts.push([p.x + p.nx * p.r, p.y + p.ny * p.r]);
+                rightPts.push([p.x - p.nx * p.r, p.y - p.ny * p.r]);
+            }
 
-          if (frac > 0.01 && maxIdx < pts.length - 1) {
-            leftPts.push([tip.x + tip.nx * tip.r, tip.y + tip.ny * tip.r]);
-            rightPts.push([tip.x - tip.nx * tip.r, tip.y - tip.ny * tip.r]);
-          }
+            if (frac > 0.01 && maxIdx < pts.length - 1) {
+                leftPts.push([tip.x + tip.nx * tip.r, tip.y + tip.ny * tip.r]);
+                rightPts.push([tip.x - tip.nx * tip.r, tip.y - tip.ny * tip.r]);
+            }
 
-          const tipCap = [
-            [tip.x + (tip.nx * 0.707 + tip.tx * 0.707) * tip.r, tip.y + (tip.ny * 0.707 + tip.ty * 0.707) * tip.r],
-            [tip.x + tip.tx * tip.r, tip.y + tip.ty * tip.r],
-            [tip.x + (-tip.nx * 0.707 + tip.tx * 0.707) * tip.r, tip.y + (-tip.ny * 0.707 + tip.ty * 0.707) * tip.r]
-          ];
+            const tipCap = [
+                [
+                    tip.x + (tip.nx * 0.707 + tip.tx * 0.707) * tip.r,
+                    tip.y + (tip.ny * 0.707 + tip.ty * 0.707) * tip.r
+                ],
+                [tip.x + tip.tx * tip.r, tip.y + tip.ty * tip.r],
+                [
+                    tip.x + (-tip.nx * 0.707 + tip.tx * 0.707) * tip.r,
+                    tip.y + (-tip.ny * 0.707 + tip.ty * 0.707) * tip.r
+                ]
+            ];
 
-          const st = pts[0];
-          const startCap = [
-            [st.x + (-st.nx * 0.707 - st.tx * 0.707) * st.r, st.y + (-st.ny * 0.707 - st.ty * 0.707) * st.r],
-            [st.x - st.tx * st.r, st.y - st.ty * st.r],
-            [st.x + (st.nx * 0.707 - st.tx * 0.707) * st.r, st.y + (st.ny * 0.707 - st.ty * 0.707) * st.r]
-          ];
+            const st = pts[0];
+            const startCap = [
+                [
+                    st.x + (-st.nx * 0.707 - st.tx * 0.707) * st.r,
+                    st.y + (-st.ny * 0.707 - st.ty * 0.707) * st.r
+                ],
+                [st.x - st.tx * st.r, st.y - st.ty * st.r],
+                [
+                    st.x + (st.nx * 0.707 - st.tx * 0.707) * st.r,
+                    st.y + (st.ny * 0.707 - st.ty * 0.707) * st.r
+                ]
+            ];
 
-          const parts = [`M ${leftPts[0][0].toFixed(1)} ${leftPts[0][1].toFixed(1)}`];
-          for (let i = 1; i < leftPts.length; i++) {
-            parts.push(`L ${leftPts[i][0].toFixed(1)} ${leftPts[i][1].toFixed(1)}`);
-          }
-          for (const p of tipCap) parts.push(`L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`);
-          for (let i = rightPts.length - 1; i >= 0; i--) {
-            parts.push(`L ${rightPts[i][0].toFixed(1)} ${rightPts[i][1].toFixed(1)}`);
-          }
-          for (const p of startCap) parts.push(`L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`);
-          parts.push("Z");
+            const parts = [`M ${leftPts[0][0].toFixed(1)} ${leftPts[0][1].toFixed(1)}`];
+            for (let i = 1; i < leftPts.length; i++) {
+                parts.push(`L ${leftPts[i][0].toFixed(1)} ${leftPts[i][1].toFixed(1)}`);
+            }
+            for (const p of tipCap) parts.push(`L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`);
+            for (let i = rightPts.length - 1; i >= 0; i--) {
+                parts.push(`L ${rightPts[i][0].toFixed(1)} ${rightPts[i][1].toFixed(1)}`);
+            }
+            for (const p of startCap) parts.push(`L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`);
+            parts.push("Z");
 
-          return { d: parts.join(" "), tip };
+            return { d: parts.join(" "), tip };
         }
 
         function svgToViewport(x, y) {
-          const pt = svg.createSVGPoint();
-          pt.x = x;
-          pt.y = y;
-          const ctm = svg.getScreenCTM();
-          return ctm ? pt.matrixTransform(ctm) : { x: 0, y: 0 };
+            const pt = svg.createSVGPoint();
+            pt.x = x;
+            pt.y = y;
+            const ctm = svg.getScreenCTM();
+            return ctm ? pt.matrixTransform(ctm) : { x: 0, y: 0 };
         }
 
-        // =========================================================================
-        // 3. GOLDEN STARDUST SPARKLE TRAIL
-        // =========================================================================
         let dpr = Math.min(window.devicePixelRatio || 1, 2);
         function resizeCanvas() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = window.innerWidth * dpr;
-          canvas.height = window.innerHeight * dpr;
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
         window.addEventListener("resize", resizeCanvas);
         resizeCanvas();
@@ -263,183 +320,183 @@ document.addEventListener("DOMContentLoaded", async () => {
         let revealTimer = null;
 
         class SparkParticle {
-          constructor(x, y) {
-            const angle = Math.random() * Math.PI * 2;
-            const spread = Math.random() * 6;
-            this.x = x + Math.cos(angle) * spread;
-            this.y = y + Math.sin(angle) * spread;
-            this.vx = (Math.random() - 0.5) * 0.45;
-            this.vy = -0.15 - Math.random() * 0.42;
-            this.radius = Math.random() < 0.22 ? 2.1 + Math.random() * 1.4 : 0.8 + Math.random() * 1.3;
-            this.color = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
-            this.life = 0;
-            this.maxLife = 1050 + Math.random() * 1550;
-            this.twinkleSpeed = 0.008 + Math.random() * 0.012;
-            this.twinklePhase = Math.random() * Math.PI * 2;
-          }
+            constructor(x, y) {
+                const angle = Math.random() * Math.PI * 2;
+                const spread = Math.random() * 6;
+                this.x = x + Math.cos(angle) * spread;
+                this.y = y + Math.sin(angle) * spread;
+                this.vx = (Math.random() - 0.5) * 0.45;
+                this.vy = -0.15 - Math.random() * 0.42;
+                this.radius =
+                    Math.random() < 0.22 ? 2.1 + Math.random() * 1.4 : 0.8 + Math.random() * 1.3;
+                this.color = SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+                this.life = 0;
+                this.maxLife = 1050 + Math.random() * 1550;
+                this.twinkleSpeed = 0.008 + Math.random() * 0.012;
+                this.twinklePhase = Math.random() * Math.PI * 2;
+            }
 
-          update(dt) {
-            this.life += dt;
-            const step = dt / 16.67;
-            this.x += this.vx * step;
-            this.y += this.vy * step;
-            this.vx *= 0.99;
-            this.vy *= 0.99;
-          }
+            update(dt) {
+                this.life += dt;
+                const step = dt / 16.67;
+                this.x += this.vx * step;
+                this.y += this.vy * step;
+                this.vx *= 0.99;
+                this.vy *= 0.99;
+            }
 
-          draw(context) {
-            const p = this.life / this.maxLife;
-            if (p >= 1) return;
-            const fade = p < 0.12 ? p / 0.12 : 1 - (p - 0.12) / 0.88;
-            const twinkle = 0.6 + 0.4 * Math.sin(this.life * this.twinkleSpeed + this.twinklePhase);
-            context.save();
-            context.globalAlpha = Math.max(0, fade * twinkle);
-            context.shadowBlur = this.radius * 5;
-            context.shadowColor = this.color;
-            context.fillStyle = this.color;
-            context.beginPath();
-            context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            context.fill();
-            context.restore();
-          }
+            draw(context) {
+                const p = this.life / this.maxLife;
+                if (p >= 1) return;
+                const fade = p < 0.12 ? p / 0.12 : 1 - (p - 0.12) / 0.88;
+                const twinkle =
+                    0.6 + 0.4 * Math.sin(this.life * this.twinkleSpeed + this.twinklePhase);
+                context.save();
+                context.globalAlpha = Math.max(0, fade * twinkle);
+                context.shadowBlur = this.radius * 5;
+                context.shadowColor = this.color;
+                context.fillStyle = this.color;
+                context.beginPath();
+                context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                context.fill();
+                context.restore();
+            }
 
-          get isDead() {
-            return this.life >= this.maxLife;
-          }
+            get isDead() {
+                return this.life >= this.maxLife;
+            }
         }
 
         function drawPenFlare(x, y, intensity) {
-          if (inkMode || intensity <= 0.01) return;
-          const grad = ctx.createRadialGradient(x, y, 0, x, y, 16);
-          grad.addColorStop(0, `rgba(255, 250, 224, ${0.88 * intensity})`);
-          grad.addColorStop(0.35, `rgba(244, 196, 92, ${0.44 * intensity})`);
-          grad.addColorStop(1, "rgba(244, 196, 92, 0)");
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(x, y, 16, 0, Math.PI * 2);
-          ctx.fill();
+            if (inkMode || intensity <= 0.01) return;
+            const grad = ctx.createRadialGradient(x, y, 0, x, y, 16);
+            grad.addColorStop(0, `rgba(255, 250, 224, ${0.88 * intensity})`);
+            grad.addColorStop(0.35, `rgba(244, 196, 92, ${0.44 * intensity})`);
+            grad.addColorStop(1, "rgba(244, 196, 92, 0)");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(x, y, 16, 0, Math.PI * 2);
+            ctx.fill();
         }
 
         function strokeEase(t) {
-          const sine = -(Math.cos(Math.PI * t) - 1) / 2;
-          return sine * 0.35 + t * 0.65;
+            const sine = -(Math.cos(Math.PI * t) - 1) / 2;
+            return sine * 0.35 + t * 0.65;
         }
 
-        // =========================================================================
-        // 4. ANIMATION LOOP & CONTROLS
-        // =========================================================================
         function resetAnimation() {
-          if (rafId) cancelAnimationFrame(rafId);
-          if (revealTimer) clearTimeout(revealTimer);
-          particles = [];
-          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+            if (rafId) cancelAnimationFrame(rafId);
+            if (revealTimer) clearTimeout(revealTimer);
+            particles = [];
+            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-          strokes.forEach((s) => {
-            s.completed = false;
-            s.glowEl.setAttribute("d", "");
-            s.bodyEl.setAttribute("d", "");
-          });
+            strokes.forEach((s) => {
+                s.completed = false;
+                s.glowEl.setAttribute("d", "");
+                s.bodyEl.setAttribute("d", "");
+            });
         }
 
         function playSignature() {
-          enterBtn.classList.add("hidden");
-          overlay.focus({ preventScroll: true });
+            enterBtn.classList.add("hidden");
+            overlay.focus({ preventScroll: true });
 
-          let startTimestamp = null;
-          let lastTimestamp = null;
-          let lastTipScreen = null;
-          let distCarry = 0;
-          let revealScheduled = false;
+            let startTimestamp = null;
+            let lastTimestamp = null;
+            let lastTipScreen = null;
+            let distCarry = 0;
+            let revealScheduled = false;
 
-          function tick(now) {
-            if (!startTimestamp) {
-              startTimestamp = now;
-              lastTimestamp = now;
-            }
-
-            const dt = Math.min(now - lastTimestamp, 50);
-            lastTimestamp = now;
-            const elapsed = now - startTimestamp;
-
-            let activeTip = null;
-            let activeProgress = 0;
-
-            for (const s of strokes) {
-              if (elapsed < s.startTime) break;
-
-              if (elapsed >= s.endTime) {
-                if (!s.completed) {
-                  const full = buildRibbonPath(s.pts, 1);
-                  s.glowEl.setAttribute("d", full.d);
-                  s.bodyEl.setAttribute("d", full.d);
-                  s.completed = true;
+            function tick(now) {
+                if (!startTimestamp) {
+                    startTimestamp = now;
+                    lastTimestamp = now;
                 }
-              } else {
-                const rawP = (elapsed - s.startTime) / s.duration;
-                const easedP = strokeEase(rawP);
-                const result = buildRibbonPath(s.pts, easedP);
-                if (result) {
-                  s.glowEl.setAttribute("d", result.d);
-                  s.bodyEl.setAttribute("d", result.d);
-                  activeTip = result.tip;
-                  activeProgress = elapsed / totalDuration;
+
+                const dt = Math.min(now - lastTimestamp, 50);
+                lastTimestamp = now;
+                const elapsed = now - startTimestamp;
+
+                let activeTip = null;
+                let activeProgress = 0;
+
+                for (const s of strokes) {
+                    if (elapsed < s.startTime) break;
+
+                    if (elapsed >= s.endTime) {
+                        if (!s.completed) {
+                            const full = buildRibbonPath(s.pts, 1);
+                            s.glowEl.setAttribute("d", full.d);
+                            s.bodyEl.setAttribute("d", full.d);
+                            s.completed = true;
+                        }
+                    } else {
+                        const rawP = (elapsed - s.startTime) / s.duration;
+                        const easedP = strokeEase(rawP);
+                        const result = buildRibbonPath(s.pts, easedP);
+                        if (result) {
+                            s.glowEl.setAttribute("d", result.d);
+                            s.bodyEl.setAttribute("d", result.d);
+                            activeTip = result.tip;
+                            activeProgress = elapsed / totalDuration;
+                        }
+                    }
                 }
-              }
-            }
 
-            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-            if (activeTip && !inkMode) {
-              const screenPt = svgToViewport(activeTip.x, activeTip.y);
+                if (activeTip && !inkMode) {
+                    const screenPt = svgToViewport(activeTip.x, activeTip.y);
 
-              if (lastTipScreen) {
-                const moved = Math.hypot(screenPt.x - lastTipScreen.x, screenPt.y - lastTipScreen.y);
-                if (moved < 80) {
-                  distCarry += moved;
-                  const SPAWN_EVERY_PX = 8;
-                  while (distCarry >= SPAWN_EVERY_PX) {
-                    distCarry -= SPAWN_EVERY_PX;
-                    particles.push(new SparkParticle(screenPt.x, screenPt.y));
-                  }
+                    if (lastTipScreen) {
+                        const moved = Math.hypot(
+                            screenPt.x - lastTipScreen.x,
+                            screenPt.y - lastTipScreen.y
+                        );
+                        if (moved < 80) {
+                            distCarry += moved;
+                            const SPAWN_EVERY_PX = 8;
+                            while (distCarry >= SPAWN_EVERY_PX) {
+                                distCarry -= SPAWN_EVERY_PX;
+                                particles.push(new SparkParticle(screenPt.x, screenPt.y));
+                            }
+                        }
+                    }
+                    lastTipScreen = screenPt;
+
+                    const flareAlpha =
+                        activeProgress < 0.04
+                            ? activeProgress / 0.04
+                            : activeProgress > 0.94
+                              ? (1 - activeProgress) / 0.06
+                              : 1;
+                    drawPenFlare(screenPt.x, screenPt.y, flareAlpha);
+                } else {
+                    lastTipScreen = null;
                 }
-              }
-              lastTipScreen = screenPt;
 
-              const flareAlpha =
-                activeProgress < 0.04
-                  ? activeProgress / 0.04
-                  : activeProgress > 0.94
-                  ? (1 - activeProgress) / 0.06
-                  : 1;
-              drawPenFlare(screenPt.x, screenPt.y, flareAlpha);
-            } else {
-              lastTipScreen = null;
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update(dt);
+                    particles[i].draw(ctx);
+                    if (particles[i].isDead) particles.splice(i, 1);
+                }
+
+                const allDone = elapsed >= totalDuration;
+                if (allDone && !revealScheduled) {
+                    revealScheduled = true;
+                    revealTimer = setTimeout(() => {
+                        dismissSplashScreen();
+                    }, HOLD_AFTER_FINISH_MS);
+                }
+
+                if (!allDone || particles.length > 0) {
+                    rafId = requestAnimationFrame(tick);
+                }
             }
 
-            for (let i = particles.length - 1; i >= 0; i--) {
-              particles[i].update(dt);
-              particles[i].draw(ctx);
-              if (particles[i].isDead) particles.splice(i, 1);
-            }
-
-            const allDone = elapsed >= totalDuration;
-            if (allDone && !revealScheduled) {
-              revealScheduled = true;
-              revealTimer = setTimeout(() => {
-                dismissSplashScreen();
-              }, HOLD_AFTER_FINISH_MS);
-            }
-
-            if (!allDone || particles.length > 0) {
-              rafId = requestAnimationFrame(tick);
-            }
-          }
-
-          rafId = requestAnimationFrame(tick);
+            rafId = requestAnimationFrame(tick);
         }
 
-        // Splash audio — browsers block autoplay without a user gesture.
-        // Audio must start inside the same tap/click handler as the animation.
         const splashAudioUrl = new URL(
             "assets/audio/splash.wav",
             document.baseURI || window.location.href
@@ -447,8 +504,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const splashAudio = new Audio();
         splashAudio.preload = "none";
         splashAudio.volume = 1;
-        // iOS/Safari: keep element in DOM + playsinline so gesture unlock is reliable.
-        // src stays unset until the first tap so the wav is not fetched on load.
+
         splashAudio.setAttribute("playsinline", "");
         splashAudio.setAttribute("webkit-playsinline", "");
         splashAudio.playsInline = true;
@@ -475,7 +531,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const startedAt = performance.now();
 
             function step(now) {
-                const t = Math.min(1, (now - startedAt) / fadeMs);
+                const t = Math.min(1, Math.max(0, (now - startedAt) / fadeMs));
                 splashAudio.volume = startVol * (1 - t);
                 if (t < 1) {
                     requestAnimationFrame(step);
@@ -490,11 +546,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
         function playSplashAudioFromGesture() {
-            // Must run synchronously inside the user-gesture call stack (no setTimeout).
             try {
                 splashAudio.currentTime = 0;
-            } catch {
-                // currentTime can throw before the media is ready.
+            } catch (e) {
+                console.warn(e);
             }
 
             if (!splashAudio.src) splashAudio.src = splashAudioUrl;
@@ -518,6 +573,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             fadeOutAndStopSplashAudio();
             setBackgroundInert(false);
+            document.documentElement.classList.remove("intro-locked");
+            document.body.classList.remove("intro-locked");
             enterBtn.classList.add("hidden");
             overlay.classList.add("fade-out");
             canvas.classList.add("fade-out");
@@ -537,31 +594,35 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             splashHasStarted = true;
             resetAnimation();
-            // Keep audio playback in the trusted gesture call stack.
+
             playSplashAudioFromGesture();
             playSignature();
         }
 
         overlay.setAttribute("tabindex", "0");
         overlay.setAttribute("role", "dialog");
-        overlay.setAttribute("aria-label", "Welcome animation. Press Enter to begin, or again to skip.");
+        overlay.setAttribute(
+            "aria-label",
+            "Welcome animation. Press Enter to begin, or again to skip."
+        );
         overlay.setAttribute("aria-modal", "true");
         setBackgroundInert(true);
         enterBtn.focus({ preventScroll: true });
         overlay.addEventListener("click", handleSplashActivate);
         overlay.addEventListener("keydown", (event) => {
-            // The native button generates its own click for Enter and Space.
             if (event.target !== enterBtn && (event.key === "Enter" || event.key === " ")) {
                 handleSplashActivate(event);
             }
         });
     } catch (error) {
-        // An old cached document or unsupported SVG/canvas must not block the collection.
         console.warn("Signature intro unavailable:", error);
+        document.documentElement.classList.remove("intro-locked");
+        document.body.classList.remove("intro-locked");
         document.getElementById("intro-overlay")?.remove();
         document.getElementById("sparkle-canvas")?.remove();
         document.getElementById("splashScreen")?.remove();
-        document.querySelectorAll("header, main, footer, #readingModal, #toast, .reading-progress")
+        document
+            .querySelectorAll("header, main, footer, #readingModal, #toast, .reading-progress")
             .forEach((el) => {
                 el.inert = false;
             });
@@ -605,8 +666,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     function persistFavorites() {
         try {
             localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
-        } catch {
-            // Private browsing can refuse storage.
+        } catch (e) {
+            console.warn(e);
         }
     }
 
@@ -704,6 +765,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     `<button type="button" class="device-tag" data-action="device" data-value="${escapeHtml(device)}">${escapeHtml(device)}</button>`
             )
             .join("");
+        const isLongPoem = item.content.trim().split("\n").length > 18;
 
         article.innerHTML = `
             <span class="corner corner-nw" aria-hidden="true"></span>
@@ -718,7 +780,8 @@ document.addEventListener("DOMContentLoaded", async () => {
                     ${item.structure ? `<span class="meta-separator">•</span><span class="meta-structure">${escapeHtml(item.structure)}</span>` : ""}
                 </div>
             </header>
-            <div class="card-body ${lang.className}" lang="${lang.htmlLang}">${verseMarkup(item.content)}</div>
+            <div class="card-body ${lang.className}${isLongPoem ? " is-clamped" : ""}" lang="${lang.htmlLang}">${verseMarkup(item.content)}</div>
+            ${isLongPoem ? '<p class="card-read-more">Tap to read full piece</p>' : ""}
             <footer class="card-footer">
                 <div class="footer-primary">
                     ${tagButtons}
@@ -799,14 +862,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                 (entries) => {
                     entries.forEach((entry) => {
                         if (entry.isIntersecting) {
-                            setTimeout(() => {
-                                entry.target.classList.add("visible");
-                            }, 50);
+                            entry.target.classList.add("visible");
                             this.observer.unobserve(entry.target);
                         }
                     });
                 },
-                { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+                { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
             );
 
             this.initUI();
@@ -1423,6 +1484,45 @@ document.addEventListener("DOMContentLoaded", async () => {
     wireDust();
     wireProgress();
 
+    function setActiveNav(id) {
+        document.querySelectorAll(".nav-links a").forEach((link) => {
+            const matches = link.getAttribute("href") === id;
+            link.classList.toggle("active", matches);
+            if (matches) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+        });
+    }
+
+    function wireScrollSpy() {
+        const sections = ["#home", "#collection", "#about"]
+            .map((selector) => document.querySelector(selector))
+            .filter(Boolean);
+        if (sections.length === 0) return;
+
+        const updateActiveFromScroll = () => {
+            const offset = (document.querySelector("header")?.offsetHeight || 88) + 48;
+            const nearBottom =
+                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+            if (nearBottom) {
+                setActiveNav(`#${sections[sections.length - 1].id}`);
+                return;
+            }
+            let currentId = `#${sections[0].id}`;
+            for (const section of sections) {
+                if (section.getBoundingClientRect().top <= offset) {
+                    currentId = `#${section.id}`;
+                }
+            }
+            setActiveNav(currentId);
+        };
+
+        document.addEventListener("scroll", updateActiveFromScroll, { passive: true });
+        window.addEventListener("resize", updateActiveFromScroll);
+        updateActiveFromScroll();
+    }
+
+    wireScrollSpy();
+
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", function (e) {
             const id = this.getAttribute("href");
@@ -1436,30 +1536,13 @@ document.addEventListener("DOMContentLoaded", async () => {
             const navLink = this.closest(".nav-links")
                 ? this
                 : document.querySelector(`.nav-links a[href="${id}"]`);
-            if (!navLink) return;
-            document.querySelectorAll(".nav-links a").forEach((link) => {
-                link.classList.remove("active");
-                link.removeAttribute("aria-current");
-            });
-            navLink.classList.add("active");
-            navLink.setAttribute("aria-current", "true");
+            if (navLink) setActiveNav(id);
         });
     });
 
-    // const header = document.querySelector('header');
-    // window.addEventListener('scroll', () => {
-    //     if (window.pageYOffset > 100) {
-    //         header.style.padding = '1rem 0';
-    //     } else {
-    //         header.style.padding = '1.5rem 0';
-    //     }
-    // });
-
-    // Mobile menu toggle with backdrop
     const menuToggle = document.querySelector(".menu-toggle");
     const nav = document.querySelector("nav");
 
-    // Create backdrop element
     let backdrop = document.querySelector(".mobile-menu-backdrop");
     if (!backdrop) {
         backdrop = document.createElement("div");
@@ -1467,7 +1550,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         document.body.appendChild(backdrop);
     }
 
-    // Create mobile nav header with close button
     let mobileNavHeader = nav.querySelector(".mobile-nav-header");
     if (!mobileNavHeader && nav) {
         mobileNavHeader = document.createElement("div");
@@ -1488,12 +1570,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     function openMobileMenu() {
+        nav.scrollTop = 0;
         nav.classList.add("mobile-open");
         menuToggle.classList.add("active");
         menuToggle.setAttribute("aria-expanded", "true");
         menuToggle.setAttribute("aria-label", "Close menu");
         backdrop.classList.add("active");
-        document.body.style.overflow = "hidden";
+        document.documentElement.classList.add("menu-open");
+        document.body.classList.add("menu-open");
         setMenuInert(true);
         mobileNavClose?.focus();
     }
@@ -1505,33 +1589,29 @@ document.addEventListener("DOMContentLoaded", async () => {
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open menu");
         backdrop.classList.remove("active");
-        document.body.style.overflow = "";
+        document.documentElement.classList.remove("menu-open");
+        document.body.classList.remove("menu-open");
         setMenuInert(false);
         if (wasOpen && restoreFocus) menuToggle.focus();
     }
 
     if (menuToggle && nav) {
-        // Hamburger opens menu
         menuToggle.addEventListener("click", () => {
             if (!nav.classList.contains("mobile-open")) {
                 openMobileMenu();
             }
         });
 
-        // Close button inside nav
         if (mobileNavClose) {
             mobileNavClose.addEventListener("click", closeMobileMenu);
         }
 
-        // Close menu when clicking backdrop
         backdrop.addEventListener("click", closeMobileMenu);
 
-        // Close menu when clicking nav links
         nav.querySelectorAll(".nav-links a").forEach((link) => {
             link.addEventListener("click", () => closeMobileMenu(false));
         });
 
-        // Close menu on escape key
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && nav.classList.contains("mobile-open")) {
                 closeMobileMenu();

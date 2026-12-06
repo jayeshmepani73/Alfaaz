@@ -32,7 +32,7 @@
 
         <link rel="icon" href="assets/img/favico.png" type="image/png" sizes="64x64" />
         <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-        <link rel="stylesheet" href="assets/css/style.css?v=20261206-2" />
+        <link rel="stylesheet" href="assets/css/style.css?v=20261206-7" />
 
         <script type="application/ld+json">
             {
@@ -72,46 +72,42 @@
     </head>
 
     <body>
-      <div id="intro-overlay" hidden>
-        <div class="signature-stage">
-          <svg id="signature-svg" viewBox="90 25 795 525" xmlns="http://www.w3.org/2000/svg" aria-label="Jay Italic Signature">
-            <defs>
-              <!-- Metallic Gold Gradient -->
-              <linearGradient id="gold-gradient" x1="10%" y1="90%" x2="90%" y2="10%">
-                <stop offset="0%" stop-color="#c28624" />
-                <stop offset="28%" stop-color="#f6d276" />
-                <stop offset="52%" stop-color="#fff3c2" />
-                <stop offset="76%" stop-color="#d79b34" />
-                <stop offset="100%" stop-color="#ffe8a1" />
-              </linearGradient>
+        <div id="intro-overlay" hidden>
+            <div class="signature-stage">
+                <svg id="signature-svg" viewBox="90 25 795 525" xmlns="http://www.w3.org/2000/svg" aria-label="Jay Italic Signature">
+                    <defs>
+                        <linearGradient id="gold-gradient" x1="10%" y1="90%" x2="90%" y2="10%">
+                            <stop offset="0%" stop-color="#c28624" />
+                            <stop offset="28%" stop-color="#f6d276" />
+                            <stop offset="52%" stop-color="#fff3c2" />
+                            <stop offset="76%" stop-color="#d79b34" />
+                            <stop offset="100%" stop-color="#ffe8a1" />
+                        </linearGradient>
 
-              <!-- Warm Dark Sepia Ink Gradient (Reference Photo Match) -->
-              <linearGradient id="ink-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#1e1410" />
-                <stop offset="50%" stop-color="#32231c" />
-                <stop offset="100%" stop-color="#231814" />
-              </linearGradient>
+                        <linearGradient id="ink-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#1e1410" />
+                            <stop offset="50%" stop-color="#32231c" />
+                            <stop offset="100%" stop-color="#231814" />
+                        </linearGradient>
 
-              <!-- Soft Golden Bloom Filter -->
-              <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="5.5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
+                        <filter id="gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+                            <feGaussianBlur stdDeviation="5.5" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
 
-            <g id="glow-layer"></g>
-            <g id="body-layer"></g>
-          </svg>
+                    <g id="glow-layer"></g>
+                    <g id="body-layer"></g>
+                </svg>
+            </div>
+
+            <button id="enter-btn" type="button">Tap to Enter</button>
         </div>
 
-        <button id="enter-btn" type="button">Tap to Enter</button>
-      </div>
-
-      <!-- Golden Stardust Sparkles Layer -->
-      <canvas id="sparkle-canvas" aria-hidden="true" hidden></canvas>
+        <canvas id="sparkle-canvas" aria-hidden="true" hidden></canvas>
 
         <div class="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <span id="readingProgress"></span>
@@ -290,6 +286,6 @@
         </dialog>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        <script src="assets/js/script.js?v=20261206-2" defer></script>
+        <script src="assets/js/script.js?v=20261206-7" defer></script>
     </body>
 </html>
