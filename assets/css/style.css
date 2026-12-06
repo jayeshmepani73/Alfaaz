@@ -2001,7 +2001,6 @@ footer {
         display: none;
     }
 
-    .splash-overlay,
     .filter-toggle-btn .filter-chevron {
         transition: none;
     }
@@ -2015,88 +2014,141 @@ footer {
     }
 }
 
-.splash-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100dvw;
-    height: 100dvh;
-    background: #14100e;
-    z-index: 99999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    transition:
-        opacity 0.8s ease,
-        visibility 0.8s ease;
-    cursor: pointer;
 
-    &.splash-fade-out {
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-    }
+/* Jay signature intro — supplied calligraphy animation. */
+#intro-overlay {
+  --gold-light: #fff3c4;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at 50% 46%, #18130f 0%, #090706 76%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 1.15s ease,
+              background 0.45s ease;
 }
 
-.splash-container {
-    width: 100%;
-    max-width: 900px;
-    aspect-ratio: 16 / 8;
-    position: relative;
-
-    svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-        rotate: -19deg;
-        translate: 2.5rem -1rem;
-        scale: 1.3;
-    }
+/* Reference photo paper preview mode */
+#intro-overlay.ink-mode {
+  background: radial-gradient(circle at 50% 45%, #f5efe6 0%, #e6ddd0 100%);
 }
 
-.splash-tap-hint {
-    position: absolute;
-    left: 50%;
-    bottom: max(2.5rem, 6dvh);
-    transform: translateX(-50%);
-    z-index: 2;
-    pointer-events: none;
-    transition:
-        opacity 0.45s ease,
-        visibility 0.45s ease;
-
-    &.is-hidden {
-        opacity: 0;
-        visibility: hidden;
-    }
+#intro-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.splash-tap-hint-text {
-    display: inline-block;
-    color: rgba(245, 235, 220, 0.78);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: clamp(0.95rem, 2.4vw, 1.15rem);
-    font-weight: 400;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    padding: 0.65rem 1.1rem;
-    border: 1px solid rgba(245, 235, 220, 0.22);
-    border-radius: 999px;
-    background: rgba(20, 16, 14, 0.35);
-    backdrop-filter: blur(6px);
-    animation: splash-hint-pulse 2.4s ease-in-out infinite;
+.signature-stage {
+  width: min(94vw, 740px);
+  aspect-ratio: 795 / 525;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
 }
 
-@keyframes splash-hint-pulse {
-    0%,
-    100% {
-        opacity: 0.72;
-        transform: scale(1);
-    }
+.signature-stage svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
 
-    50% {
-        opacity: 1;
-        transform: scale(1.03);
+/* Luminous Gold Calligraphy Fills */
+.callig-glow {
+  fill: #de9e32;
+  opacity: 0.56;
+  filter: url(#gold-glow);
+}
+
+.callig-body {
+  fill: url(#gold-gradient);
+  stroke: rgba(255, 248, 224, 0.34);
+  stroke-width: 0.65;
+  stroke-linejoin: round;
+}
+
+/* Dark Sepia Fountain-Pen Ink Mode (matches your photo) */
+#intro-overlay.ink-mode .callig-glow {
+  opacity: 0;
+}
+
+#intro-overlay.ink-mode .callig-body {
+  fill: url(#ink-gradient);
+  stroke: rgba(30, 20, 16, 0.3);
+  stroke-width: 0.45;
+  filter: drop-shadow(0 1px 1px rgba(20, 12, 8, 0.16));
+}
+
+/* Stardust Particle Canvas */
+#sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100004;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+#sparkle-canvas.fade-out {
+  opacity: 0;
+}
+
+/* TAP TO ENTER Pill Button */
+#enter-btn {
+  position: fixed;
+  bottom: clamp(42px, 8vh, 84px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  background: transparent;
+  color: rgba(235, 224, 206, 0.8);
+  border: 1px solid rgba(235, 224, 206, 0.26);
+  border-radius: 999px;
+  padding: 13px 34px;
+  font-family: "Georgia", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.5s ease, transform 0.3s ease,
+              border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#intro-overlay.ink-mode #enter-btn {
+  color: #2b201b;
+  border-color: rgba(43, 32, 27, 0.35);
+}
+
+#enter-btn:hover {
+  color: var(--gold-light);
+  border-color: rgba(229, 179, 81, 0.65);
+  box-shadow: 0 0 24px rgba(229, 179, 81, 0.18);
+}
+
+#intro-overlay.ink-mode #enter-btn:hover {
+  color: #16100d;
+  border-color: #2b201b;
+  box-shadow: 0 4px 16px rgba(43, 32, 27, 0.12);
+}
+
+#enter-btn:active {
+  transform: translateX(-50%) scale(0.96);
+}
+
+#enter-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #intro-overlay,
+    #sparkle-canvas,
+    #enter-btn {
+        transition: none;
     }
 }
