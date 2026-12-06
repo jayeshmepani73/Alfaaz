@@ -32,7 +32,7 @@
 
         <link rel="icon" href="assets/img/favico.png" type="image/png" sizes="64x64" />
         <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
-        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="assets/css/style.css?v=20261206-2" />
 
         <script type="application/ld+json">
             {
@@ -72,7 +72,7 @@
     </head>
 
     <body>
-      <div id="intro-overlay">
+      <div id="intro-overlay" hidden>
         <div class="signature-stage">
           <svg id="signature-svg" viewBox="90 25 795 525" xmlns="http://www.w3.org/2000/svg" aria-label="Jay Italic Signature">
             <defs>
@@ -111,7 +111,7 @@
       </div>
 
       <!-- Golden Stardust Sparkles Layer -->
-      <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+      <canvas id="sparkle-canvas" aria-hidden="true" hidden></canvas>
 
         <div class="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
             <span id="readingProgress"></span>
@@ -290,6 +290,6 @@
         </dialog>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        <script src="assets/js/script.js" defer></script>
+        <script src="assets/js/script.js?v=20261206-2" defer></script>
     </body>
 </html>

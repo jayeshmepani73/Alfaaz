@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", async () => {
        JAY SIGNATURE INTRO — variable-width calligraphy
        Initialize before awaiting the writings data.
        ==================================================== */
-    {
+    try {
         const CALLIGRAPHY_STROKES = [
           {
             // Stroke 1: "J" left entry hook sweeping up-right into right side of closed upper loop
@@ -76,7 +76,19 @@ document.addEventListener("DOMContentLoaded", async () => {
         const glowLayer = document.getElementById("glow-layer");
         const bodyLayer = document.getElementById("body-layer");
         const canvas = document.getElementById("sparkle-canvas");
+        if (!overlay || !enterBtn || !svg || !glowLayer || !bodyLayer || !canvas) {
+            throw new Error("Signature intro markup is incomplete");
+        }
+
+        overlay.hidden = false;
+        canvas.hidden = false;
+        // Never insert an unstyled intro into the document flow.
+        if (window.getComputedStyle(overlay).position !== "fixed") {
+            throw new Error("Signature intro styles are unavailable");
+        }
+
         const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Signature canvas is unavailable");
 
         function sampleWidth(keyframes, t) {
           if (t <= keyframes[0][0]) return keyframes[0][1];
@@ -99,7 +111,10 @@ document.addEventListener("DOMContentLoaded", async () => {
           CALLIGRAPHY_STROKES.forEach((def) => {
             const tempPath = document.createElementNS(SVG_NS, "path");
             tempPath.setAttribute("d", def.d);
+            tempPath.setAttribute("visibility", "hidden");
+            svg.appendChild(tempPath);
             const len = tempPath.getTotalLength();
+            if (!Number.isFinite(len) || len <= 0) throw new Error("Invalid signature path length");
             const steps = Math.max(48, Math.ceil(len / 2.2));
 
             const pts = [];
@@ -108,6 +123,8 @@ document.addEventListener("DOMContentLoaded", async () => {
               const p = tempPath.getPointAtLength(t * len);
               pts.push({ x: p.x, y: p.y, t, r: sampleWidth(def.widths, t) });
             }
+
+            tempPath.remove();
 
             for (let i = 0; i <= steps; i++) {
               const prev = pts[Math.max(0, i - 1)];
@@ -538,6 +555,16 @@ document.addEventListener("DOMContentLoaded", async () => {
                 handleSplashActivate(event);
             }
         });
+    } catch (error) {
+        // An old cached document or unsupported SVG/canvas must not block the collection.
+        console.warn("Signature intro unavailable:", error);
+        document.getElementById("intro-overlay")?.remove();
+        document.getElementById("sparkle-canvas")?.remove();
+        document.getElementById("splashScreen")?.remove();
+        document.querySelectorAll("header, main, footer, #readingModal, #toast, .reading-progress")
+            .forEach((el) => {
+                el.inert = false;
+            });
     }
 
     let writings = [];

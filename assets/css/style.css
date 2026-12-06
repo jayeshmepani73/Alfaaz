@@ -2036,6 +2036,11 @@ footer {
   background: radial-gradient(circle at 50% 45%, #f5efe6 0%, #e6ddd0 100%);
 }
 
+#intro-overlay[hidden],
+#sparkle-canvas[hidden] {
+    display: none;
+}
+
 #intro-overlay.fade-out {
   opacity: 0;
   visibility: hidden;
